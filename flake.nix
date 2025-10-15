@@ -16,8 +16,14 @@
             gleam
             bun
             inotify-tools
+            erlang_28
+            beam27Packages.rebar3
+            tailwindcss_4
           ];
         };
+        shellHook = ''
+          export LD_LIBRARY_PATH="${pkgs.stdenv.cc.cc.lib.outPath}/lib:$LD_LIBRARY_PATH"
+        '';
       }
     );
 }
